@@ -1,16 +1,22 @@
 import express from 'express';
 import { 
-    getAdminDashboard, getAdminOrders, updateOrderStatus,
-    getAddBookPage, postAddBook, getEditBookPage, postEditBook, deleteBook 
+    getAdminDashboard, 
+    getAddBookPage, 
+    postAddBook, 
+    getEditBookPage, 
+    postEditBook, 
+    deleteBook,
+    getAdminOrders, 
+    updateOrderStatus 
 } from '../controllers/adminController.js';
 import { requireAdmin } from '../controllers/authController.js';
 
 const router = express.Router();
 
-// 🛡️ Middleware: Ensure only the Admin can access these paths [cite: 61, 169]
+// 🛡️ Middleware: Ensure only the Admin can access these paths
 router.use(requireAdmin);
 
-// 📦 Product Management (CRUD) [cite: 62, 66]
+// 📦 Product Management (CRUD) 
 router.get('/', getAdminDashboard); 
 router.get('/add', getAddBookPage); 
 router.post('/add', postAddBook);
@@ -18,7 +24,7 @@ router.get('/edit/:id', getEditBookPage);
 router.post('/edit/:id', postEditBook);
 router.post('/delete/:id', deleteBook);
 
-// 🛒 Order Management [cite: 67, 69]
+// 🛒 Order Management
 router.get('/orders', getAdminOrders); 
 router.post('/orders/update', updateOrderStatus); 
 

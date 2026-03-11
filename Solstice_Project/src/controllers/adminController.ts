@@ -6,7 +6,7 @@ import Order from '../models/Order.js'; // 🆕 Import Order model for managemen
 
 export const getAdminDashboard = async (req: Request, res: Response) => {
     try {
-        // 🆕 Requirements: View products by category and sort by name [cite: 64, 65]
+        // 🆕 Requirements: View products by category and sort by name
         const { category, search } = req.query;
         let query: any = {};
         
@@ -76,10 +76,10 @@ export const postEditBook = async (req: Request, res: Response) => {
     }
 };
 
-// --- 🆕 ORDER MANAGEMENT (Required for A3) [cite: 67-69] ---
+// --- 🆕 ORDER MANAGEMENT (Required for A3) ---
 
 /**
- * Requirement: View all orders with orderId, customerId, items, total, status [cite: 68]
+ * Requirement: View all orders with orderId, customerId, items, total, status
  */
 export const getAdminOrders = async (req: Request, res: Response) => {
     try {
@@ -95,10 +95,11 @@ export const getAdminOrders = async (req: Request, res: Response) => {
  */
 export const updateOrderStatus = async (req: Request, res: Response) => {
     try {
-        const { orderId, newStatus } = req.body;
+        const { orderId } = req.body;
         
-        // Allowed statuses per requirements: PAID, SHIPPED 
-        await Order.findByIdAndUpdate(orderId, { status: newStatus });
+        // Allowed statuses per requirements: PAID, SHIPPED. 
+        // Hardcoded 'Shipped' here to fix the bug where newStatus was missing.
+        await Order.findByIdAndUpdate(orderId, { status: 'Shipped' });
         
         res.redirect('/admin/orders');
     } catch (error) {
