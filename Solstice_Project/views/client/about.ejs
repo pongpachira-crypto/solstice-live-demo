@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Solstice</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #ffd1b3 0%, #d8ccf5 100%); background-attachment: fixed; margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; color: #4a4a6a; }
+        .glass-wrapper { width: 95%; max-width: 1400px; height: 90vh; background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(20px); border-radius: 40px; border: 1px solid rgba(255, 255, 255, 0.4); display: flex; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.1); }
+        .sidebar { 
+            width: 280px; background: rgba(255, 255, 255, 0.2);
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px; display: flex; flex-direction: column;
+        }
+
+        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+        .back-link { text-decoration: none; color: #5a5a8a; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 30px; transition: 0.3s;}
+        .back-link:hover { transform: translateX(-5px); }
+        .content-card { background: rgba(255, 255, 255, 0.4); border-radius: 30px; padding: 40px; border: 1px solid rgba(255, 255, 255, 0.3); line-height: 1.8; max-width: 850px; }
+        .content-card h1 { color: #5a5a8a; margin-top: 0; font-size: 2.2em; }
+        .team-highlight { background: rgba(90, 90, 138, 0.1); padding: 20px; border-radius: 20px; border-left: 5px solid #5a5a8a; margin: 25px 0; }
+    </style>
+</head>
+<body>
+    <div class="glass-wrapper">
+        <%- include('../partials/sidebar') %>
+
+        <main class="main-content">
+            <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Store</a>
+            <div class="content-card">
+                <h1>📖 Our Story</h1>
+                <p>Welcome to <strong>Solstice</strong>! Our journey began with a simple belief: the best way to discover a new world is through the pages of a book. </p>
+                
+                <div class="team-highlight">
+                    <p style="margin: 0; font-weight: 600;">Solstice was created and is maintained by a dedicated team of three developers.</p>
+                </div>
+
+                <p>We first crossed paths in the competitive world of online gaming, working as a trio to protect servers and master complex mechanics. We’ve brought that same team energy to web development, combining our individual strengths in backend security, database architecture, and frontend design.</p>
+                <p>Solstice isn't just a bookstore—it's a testament to what a small, focused team can build when they want to make the web a more beautiful and user-friendly place.</p>
+                <p>Thank you for supporting our project. Happy reading!</p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
