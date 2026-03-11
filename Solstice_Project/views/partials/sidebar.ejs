@@ -1,0 +1,52 @@
+<aside class="sidebar">
+    <a href="/" class="logo">Solstice ☀️</a>
+    <nav class="side-nav">
+        <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">
+            <i class="fa-solid fa-house"></i> Home
+        </a>
+        
+        <% if (user) { %>
+            <a href="/orders" class="<%= currentPath === '/orders' ? 'active' : '' %>">
+                <i class="fa-solid fa-clock-rotate-left"></i> Order History
+            </a>
+        <% } %>
+
+        <a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">
+            <i class="fa-solid fa-circle-info"></i> About Us
+        </a>
+        <a href="/contact" class="<%= currentPath === '/contact' ? 'active' : '' %>">
+            <i class="fa-solid fa-envelope"></i> Contact
+        </a>
+        
+        <div style="margin: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.2);"></div>
+        
+        <a href="/wishlist" class="<%= currentPath === '/wishlist' ? 'active' : '' %>">
+            <i class="fa-solid fa-heart"></i> Wishlist (<%= locals.wishlistCount || 0 %>)
+        </a>
+        <a href="/cart" class="<%= currentPath === '/cart' ? 'active' : '' %>">
+            <i class="fa-solid fa-cart-shopping"></i> Cart (<%= locals.cartCount || 0 %>)
+        </a>
+
+        <% if (user && user.role === 'admin') { %>
+            <div style="margin: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.2);"></div>
+            <p style="font-size: 0.8rem; color: rgba(255,255,255,0.5); padding-left: 10px;">MANAGEMENT</p>
+            <a href="/admin" class="<%= currentPath === '/admin' ? 'active' : '' %>">
+                <i class="fa-solid fa-gauge"></i> Inventory
+            </a>
+            <a href="/admin/orders" class="<%= currentPath === '/admin/orders' ? 'active' : '' %>">
+                <i class="fa-solid fa-list-check"></i> Manage Orders
+            </a>
+        <% } %>
+    </nav>
+
+    <div class="auth-section">
+        <% if (user) { %>
+            <span class="user-greeting">Hello, <%= user.username %>!</span>
+            <div class="auth-links" style="display: flex; gap: 10px; margin-top: 5px;">
+                <a href="/logout" class="auth-link" style="color: #dc3545;">Logout</a>
+            </div>
+        <% } else { %>
+            <a href="/login" class="auth-link" style="color: #007bff;">Login / Register</a>
+        <% } %>
+    </div>
+</aside>
