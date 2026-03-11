@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Wishlist - Solstice</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #ffd1b3 0%, #d8ccf5 100%); 
+            background-attachment: fixed;
+            margin: 0; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            color: #4a4a6a;
+        }
+
+        .glass-wrapper {
+            width: 95%; max-width: 1400px; height: 90vh;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            border-radius: 40px; border: 1px solid rgba(255, 255, 255, 0.4);
+            display: flex; overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+        }
+
+        /* Sidebar styles kept for layout consistency */
+        .sidebar {
+            width: 280px; background: rgba(255, 255, 255, 0.2);
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px; display: flex; flex-direction: column;
+        }
+        .logo { font-size: 1.8em; font-weight: 600; color: #5a5a8a; text-decoration: none; margin-bottom: 40px; display: block; }
+
+        /* --- MAIN CONTENT --- */
+        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+
+        .back-link { 
+            text-decoration: none; color: #5a5a8a; font-weight: 600; font-size: 0.9em; 
+            display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; transition: 0.3s;
+        }
+        .back-link:hover { transform: translateX(-5px); }
+
+        .header-section { margin-bottom: 30px; }
+        .header-section h1 { font-size: 2em; color: #5a5a8a; margin: 0; }
+
+        /* Wishlist Items */
+        .cart-item {
+            background: rgba(255, 255, 255, 0.4); border-radius: 25px; padding: 20px 30px;
+            margin-bottom: 15px; border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex; justify-content: space-between; align-items: center; transition: 0.3s;
+        }
+        .cart-item:hover { background: rgba(255, 255, 255, 0.6); transform: scale(1.01); }
+
+        .item-info .title { font-size: 1.1em; font-weight: 600; color: #4a4a6a; }
+        .item-info .price { color: #e83e8c; font-weight: 600; font-size: 1.1em; margin-top: 5px; }
+
+        .actions { display: flex; gap: 10px; }
+        
+        .btn-cart, .btn-remove {
+            padding: 10px 20px; border: none; border-radius: 15px;
+            font-weight: 600; font-family: inherit; cursor: pointer;
+            transition: 0.3s; font-size: 0.85em;
+        }
+
+        .btn-cart { background: #28a745; color: white; }
+        .btn-cart:hover { background: #218838; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3); }
+
+        .btn-remove { background: rgba(220, 53, 69, 0.1); color: #dc3545; }
+        .btn-remove:hover { background: #dc3545; color: white; }
+
+        .empty-state { text-align: center; margin-top: 80px; color: #8e8eaf; }
+        .empty-state i { font-size: 4em; margin-bottom: 20px; display: block; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <div class="glass-wrapper">
+        <%- include('../partials/sidebar') %>
+
+        <main class="main-content">
+            <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a>
+
+            <div class="header-section">
+                <h1>❤️ Your Saved Books</h1>
+            </div>
+
+            <% if (wishlist && wishlist.length > 0) { %>
+                <div class="wishlist-container">
+                    <% wishlist.forEach(function(item) { %>
+                        <div class="cart-item">
+                            <div class="item-info">
+                                <div class="title"><%= item.title %></div>
+                                <div class="price">$<%= item.price.toFixed(2) %></div>
+                            </div>
+
+                            <div class="actions">
+                                <form action="/cart/add/<%= item._id %>" method="POST" style="margin:0;">
+                                    <button type="submit" class="btn-cart">
+                                        <i class="fa-solid fa-cart-plus"></i> Move to Cart
+                                    </button>
+                                </form>
+
+                                <form action="/wishlist/remove/<%= item._id %>" method="POST" style="margin:0;">
+                                    <button type="submit" class="btn-remove">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <div class="empty-state">
+                    <i class="fa-regular fa-heart"></i>
+                    <p>Your wishlist is currently empty.</p>
+                    <a href="/" class="btn-cart" style="display: inline-block; text-decoration: none; margin-top: 10px;">Go explore books</a>
+                </div>
+            <% } %>
+        </main>
+    </div>
+
+</body>
+</html>
