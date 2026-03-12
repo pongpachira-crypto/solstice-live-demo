@@ -37,7 +37,7 @@ body {
     padding: 40px 25px;
     display: flex;
     flex-direction: column;
-    overflow-y: auto; /* 👈 Add this exact line here */
+    overflow-y: auto;
 }
 
 .logo {

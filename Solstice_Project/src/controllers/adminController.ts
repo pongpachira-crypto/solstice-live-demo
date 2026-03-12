@@ -76,7 +76,7 @@ export const postEditBook = async (req: Request, res: Response) => {
     }
 };
 
-// --- 🆕 ORDER MANAGEMENT (Required for A3) ---
+// --- 🆕 ORDER MANAGEMENT ---
 
 /**
  * Requirement: View all orders with orderId, customerId, items, total, status
